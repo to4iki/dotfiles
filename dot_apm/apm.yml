@@ -7,7 +7,6 @@ dependencies:
   apm:
     - to4iki/skills/engineering/create-pr#b04f00b12292cf6ed31311d306a88e8cb45c4988
     - to4iki/skills/engineering/git-commit#b04f00b12292cf6ed31311d306a88e8cb45c4988
-    - to4iki/skills/engineering/git-wt#b04f00b12292cf6ed31311d306a88e8cb45c4988
     - to4iki/skills/engineering/hunk-session#b04f00b12292cf6ed31311d306a88e8cb45c4988
   mcp: []
 scripts: {}
