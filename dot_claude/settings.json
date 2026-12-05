@@ -19,10 +19,6 @@
       }
     ]
   },
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.py"
-  },
   "language": "japanese",
   "effortLevel": "high",
   "modelSettings": {
