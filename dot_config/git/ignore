@@ -5,12 +5,6 @@
 # AI
 plans/
 
-# Claude
-.claude/*.local.*
-
 # Git Worktree
 .wt/
 .claude/worktrees/
-
-# Docs
-*learning*
