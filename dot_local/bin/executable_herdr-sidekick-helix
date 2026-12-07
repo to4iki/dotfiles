@@ -2,20 +2,20 @@
 # Send @path[#Lstart[-end]] to the first coding agent in the current herdr tab.
 #
 # Usage:
-#   herdr-send <file> [start_line] [end_line]
+#   herdr-sidekick-helix <file> [start_line] [end_line]
 #
 # Helix (redirect so `:sh` does not open an output popup):
-#   :sh herdr-send '%{buffer_name}' >/dev/null
-#   :sh herdr-send '%{buffer_name}' %{selection_line_start} %{selection_line_end} >/dev/null
+#   :sh herdr-sidekick-helix '%{buffer_name}' >/dev/null
+#   :sh herdr-sidekick-helix '%{buffer_name}' %{selection_line_start} %{selection_line_end} >/dev/null
 set -euo pipefail
 
 die() {
-  echo "herdr-send: $*" >&2
+  echo "herdr-sidekick-helix: $*" >&2
   exit 1
 }
 
 if [[ $# -lt 1 || $# -gt 3 ]]; then
-  echo "usage: herdr-send <file> [start_line] [end_line]" >&2
+  echo "usage: herdr-sidekick-helix <file> [start_line] [end_line]" >&2
   exit 2
 fi
 
