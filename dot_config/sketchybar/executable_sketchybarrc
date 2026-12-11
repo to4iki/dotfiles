@@ -1,0 +1,69 @@
+#!/bin/bash
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:${PATH}"
+PLUGIN_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}/plugins"
+
+sketchybar --bar height=30 sticky=on color=0xff1e1e2e padding_left=10 padding_right=10
+
+sketchybar --default \
+  icon.drawing=off \
+  label.font=".AppleSystemUIFont:Regular:13.0" \
+  label.color=0xffcdd6f4 \
+  label.padding_left=4 \
+  label.padding_right=4 \
+  background.drawing=off \
+  background.corner_radius=4 \
+  background.height=18
+
+sketchybar --add event aerospace_workspace_change
+
+# Workspaces
+for sid in $(aerospace list-workspaces --all); do
+  sketchybar --add item space.$sid left \
+    --subscribe space.$sid aerospace_workspace_change \
+    --set space.$sid \
+      label="$sid" \
+      padding_left=4 \
+      padding_right=4 \
+      label.padding_left=4 \
+      label.padding_right=4 \
+      click_script="aerospace workspace $sid" \
+      script="$CONFIG_DIR/plugins/workspace.sh $sid"
+done
+
+# Front App
+sketchybar --add item front_app left \
+  --set front_app \
+    label.padding_left=10 \
+    label.padding_right=10 \
+    background.drawing=off \
+    script="$PLUGIN_DIR/front_app.sh" \
+  --subscribe front_app front_app_switched
+
+# Date & Time
+sketchybar --add item datetime right \
+  --set datetime \
+    padding_left=10 \
+    label.padding_left=0 \
+    label.padding_right=0 \
+    background.drawing=off \
+    update_freq=30 \
+    updates=on \
+    script="$PLUGIN_DIR/datetime.sh" \
+  --subscribe datetime system_woke
+
+# Battery
+sketchybar --add alias "コントロールセンター,Battery(4)" right \
+  --set "コントロールセンター,Battery(4)" \
+    alias.update_freq=30 \
+    padding_left=6 \
+    padding_right=-8
+
+# Wi-Fi
+sketchybar --add alias "コントロールセンター,WiFi(5)" right \
+  --set "コントロールセンター,WiFi(5)" \
+    alias.update_freq=30 \
+    padding_left=0 \
+    padding_right=-6
+
+sketchybar --update
