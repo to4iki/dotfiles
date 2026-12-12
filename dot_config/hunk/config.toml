@@ -8,3 +8,6 @@ hunk_headers = true
 animations = false
 copy_decorations = false
 cursor_line = "row"
+
+[vcs]
+watch = true
